@@ -176,8 +176,13 @@ def make_cover(path: str, title: str, subtitle: str):
     W, H = 1200, 1700
     im = Image.new("RGB", (W, H), (246, 243, 236))
     d = ImageDraw.Draw(im)
+    # 依次找 macOS、Windows、Linux 自带的中文字体；都找不到时 Pillow 默认字体显示不了中文
     font_path = next((p for p in ("/System/Library/Fonts/Hiragino Sans GB.ttc",
-                                  "/System/Library/Fonts/STHeiti Medium.ttc") if os.path.exists(p)), None)
+                                  "/System/Library/Fonts/STHeiti Medium.ttc",
+                                  "C:/Windows/Fonts/msyh.ttc",
+                                  "C:/Windows/Fonts/simhei.ttf",
+                                  "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
+                      if os.path.exists(p)), None)
     big = ImageFont.truetype(font_path, 88) if font_path else ImageFont.load_default()
     small = ImageFont.truetype(font_path, 52) if font_path else ImageFont.load_default()
     d.rectangle([80, 80, W - 80, H - 80], outline=(47, 122, 58), width=6)

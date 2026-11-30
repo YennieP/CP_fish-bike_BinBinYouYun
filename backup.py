@@ -78,6 +78,9 @@ def main():
     up.add_argument("--per-book", type=int, default=2500, help="手机版每册多少楼（默认 2500）")
 
     args = p.parse_args()
+    if sys.platform != "darwin":
+        print("⚠️ 本工具只在 macOS 上测试过（一键更新.command、README 里的终端命令都按 Mac 写的），"
+              "当前系统不是 macOS，可能出现问题。", file=sys.stderr)
     store = TopicStore(args.data_dir, args.topic)
 
     try:
